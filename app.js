@@ -865,6 +865,6 @@ view('history', '我的记录', '只保存在这台设备的浏览器里，最�
   });
 
 // 给第二批玩法（app-more.js）用的接口
-window.HYL = { view, showResult, lvTag, seg, bindSeg, askRow, bindAsk, bdInputs, saveBd, hexResult, hexHTML, rnd, shuffle, seeded, esc, $, $$, wait, sleep, store, lunarOf, parseDate, todayStr, pyOf, strokeOf, jdn, METHODS, GAN_X, ZHI_X, get sample() { return sample; }, MASTER, askText,
+window.HYL = { view, showResult, lvTag, seg, bindSeg, askRow, bindAsk, bdInputs, saveBd, hexResult, hexHTML, rnd, shuffle, seeded, esc, $, $$, wait, sleep, store, lunarOf, parseDate, todayStr, pyOf, strokeOf, jdn, wuge, splitName, METHODS, GAN_X, ZHI_X, get sample() { return sample; }, MASTER, askText,
   start() { renderGroups(); route(); } };
 }
