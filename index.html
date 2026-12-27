@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>好运来</title>
+<meta name="claude:search" content="好运来是一个中文网页求签占卜游戏，集合好运灵签、六爻、蓍草、梅花易数、小六壬、八字、紫微斗数、测字、风水罗盘、数字能量、黄历、解梦、塔罗、雷诺曼、星盘、占星骰子、水晶球、灵摆、茶叶占卜、卢恩符文、御神签、玛雅历、印度占星、MBTI、情侣姓名配对和 AI 看手相面相。界面是朱红与金色的庙宇风格，有摇签筒、掷筊、抛铜钱、洗牌翻牌等动画。类似算命、占卜合集小程序，仅供娱乐。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+Runic&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light dark;--red:#b4231b;--gold:#e7b54a;--bg:#fbf3e4;--paper:#fffaf0;--ink:#2a1410;--mute:#7a5a4c;--red2:#8f1812;--gold2:#a8761a;--line:#ead7b8;--good:#b4231b;--bad:#5a6470}
+@media(prefers-color-scheme:dark){:root{--bg:#160b09;--paper:#22120f;--ink:#f6e7cf;--mute:#c9ab90;--red2:#d6392c;--gold2:#f0c766;--line:#4a2a22;--good:#ff7a6b;--bad:#9aa6b2}}
+:root[data-theme=light]{color-scheme:light;--bg:#fbf3e4;--paper:#fffaf0;--ink:#2a1410;--mute:#7a5a4c;--red2:#8f1812;--gold2:#a8761a;--line:#ead7b8;--good:#b4231b;--bad:#5a6470}:root[data-theme=dark]{color-scheme:dark;--bg:#160b09;--paper:#22120f;--ink:#f6e7cf;--mute:#c9ab90;--red2:#d6392c;--gold2:#f0c766;--line:#4a2a22;--good:#ff7a6b;--bad:#9aa6b2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Serif SC","Songti SC","STSong",serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--gold2)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hidden{display:none!important}
+
+/* 顶栏 */
+claude-header,.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;height:44px;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));background:var(--red);color:#fff3d6;
+  --claude-color:#fff3d6;--claude-background:transparent;--claude-height:36px}
+.bar b{font-family:"Ma Shan Zheng",serif;font-weight:400;font-size:22px;letter-spacing:2px;flex:1}
+.bar button{background:none;border:0;color:inherit;height:36px;min-width:36px;padding:0 8px;border-radius:8px;font-size:15px}
+.bar button:hover{background:#ffffff22}
+
+/* 首页大图 */
+.hero{background:radial-gradient(120% 80% at 50% 0%,#d23a2b 0%,var(--red) 45%,#7d120d 100%);color:#fff3d6;padding:20px 16px 26px;text-align:center;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(56px,16vw,92px);color:#ffe7a3;text-shadow:0 3px 0 #7d120d,0 0 24px #ffcf6a55;letter-spacing:6px}
+.hero p{margin:4px 0 0;color:#ffe2b8;font-size:15px}
+.tube{width:min(230px,56vw);display:block;margin:6px auto 0;cursor:pointer;transform-origin:50% 90%}
+.shake{animation:shake .18s ease-in-out 9 alternate}
+@keyframes shake{from{transform:rotate(-9deg) translateY(2px)}to{transform:rotate(9deg) translateY(-4px)}}
+.ask{display:flex;gap:8px;max-width:520px;margin:12px auto 0}
+.ask input{flex:1;height:48px;border-radius:24px;border:2px solid #ffd77c88;background:#5c0c08aa;color:#fff3d6;padding:0 18px;font-size:16px}
+.ask input::placeholder{color:#f3c7a0}
+.btn{height:48px;padding:0 22px;border-radius:24px;border:0;background:var(--gold);color:#4a1206;font-weight:600;font-size:16px;white-space:nowrap;box-shadow:0 3px 0 #9b6a14}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #9b6a14}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.red{background:var(--red);color:#fff3d6;box-shadow:0 3px 0 #6d0e09}
+.btn.sm{height:40px;padding:0 16px;font-size:15px}
+.btn:disabled{opacity:.5}
+
+/* 黄历条 */
+.almanac{background:var(--paper);border-bottom:1px solid var(--line);padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;max-width:none}
+.almanac .day{font-family:"Ma Shan Zheng",serif;font-size:44px;line-height:1;color:var(--red2);grid-row:span 3;text-align:center}
+.almanac .day small{display:block;font-family:"Noto Serif SC",serif;font-size:13px;color:var(--mute)}
+.yi,.ji{font-size:14px}
+.yi b,.ji b{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;color:#fff;font-weight:600;font-size:13px;margin-right:6px}
+.yi b{background:var(--red)}.ji b{background:#4f4a46}
+
+/* 首页分组 */
+main{max-width:1100px;margin:0 auto;padding:8px 16px 40px}
+.group h2{font-size:28px;color:var(--red2);margin:22px 0 10px;display:flex;align-items:baseline;gap:10px}
+.group h2 small{font-family:"Noto Serif SC",serif;font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{display:flex;gap:10px;align-items:center;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:72px;text-decoration:none;color:var(--ink)}
+.tile:hover{border-color:var(--gold)}
+.tile i{flex:none;width:44px;height:44px;border-radius:12px;background:var(--red);color:#ffe7a3;display:grid;place-items:center;font-style:normal;font-family:"Ma Shan Zheng",serif;font-size:26px}
+.tile span{display:block;font-weight:600;line-height:1.3}
+.tile em{display:block;font-style:normal;font-size:13px;color:var(--mute);line-height:1.35}
+
+/* 视图 */
+.view{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+.view>h2{font-size:38px;color:var(--red2)}
+.lead{color:var(--mute);margin:6px 0 14px;font-size:15px}
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 14px;text-align:center;margin:12px 0;position:relative;overflow:hidden}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.row.l{justify-content:flex-start}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);flex:1 1 140px}
+.f input,.f select,textarea{height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;color:var(--ink);width:100%}
+textarea{height:auto;min-height:84px;padding:10px 12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+.seg button{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff3d6;border-color:var(--red)}
+
+/* 结果 */
+.result{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin:14px 0;animation:rise .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.result h3{font-size:30px;color:var(--red2)}
+.result .tag{display:inline-block;padding:2px 12px;border-radius:12px;background:var(--red);color:#fff3d6;font-size:14px;margin:6px 6px 0 0}
+.result .tag.mid{background:var(--gold);color:#4a1206}.result .tag.low{background:#5a5450}
+.poem{font-size:20px;line-height:1.9;white-space:pre-line;text-align:center;margin:12px 0;font-weight:600;letter-spacing:1px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:15px;margin:10px 0}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ai-out{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:12px;margin-top:12px;font-size:15px;border-left:4px solid var(--gold)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.bars{display:grid;gap:8px;margin:10px 0}
+.bars div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:14px}
+.bars s{display:block;height:12px;border-radius:6px;background:var(--line);text-decoration:none;overflow:hidden}
+.bars s i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:6px}
+
+/* 卦象 */
+.hexes{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:8px 0}
+.hex{display:flex;flex-direction:column-reverse;gap:7px;width:96px;align-items:center}
+.hex .ln{height:12px;width:96px;display:flex;justify-content:space-between;position:relative}
+.hex .ln i{height:100%;background:var(--ink);border-radius:2px;flex:1}
+.hex .ln.yin i:first-child{margin-right:14px}.hex .ln.yin i:last-child{margin-left:14px}
+.hex .ln.mv i{background:var(--red2)}
+.hex .ln.mv::after{content:"";position:absolute;right:-16px;top:1px;width:10px;height:10px;border-radius:50%;border:2px solid var(--red2)}
+.hex .ln.mv.yin::after{border-radius:0;transform:rotate(45deg) scale(.8)}
+.hex .ln.new{animation:rise .45s ease}
+.hexcap{font-size:14px;color:var(--mute);text-align:center}
+.hexcap b{display:block;font-size:18px;color:var(--ink)}
+table.zg{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+table.zg td,table.zg th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:center}
+table.zg th{color:var(--mute);font-weight:400}
+.scroll{overflow-x:auto}
+
+/* 铜钱 */
+.coins{display:flex;justify-content:center;gap:16px;margin:12px 0;perspective:600px}
+.coin{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a6,#d9a43a 55%,#9b6a14);box-shadow:0 3px 0 #7a5210,inset 0 0 0 4px #c48c26;display:grid;place-items:center;position:relative;color:#5b3a07;font-weight:900;font-size:18px}
+.coin::before{content:"";position:absolute;width:18px;height:18px;background:var(--paper);border:3px solid #9b6a14}
+.coin span{position:absolute;inset:0;display:grid;grid-template-areas:"a" ;place-items:center}
+.coin.flip{animation:flip .9s cubic-bezier(.3,.6,.4,1)}
+@keyframes flip{0%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-70px) rotateX(900deg)}100%{transform:translateY(0) rotateX(1800deg)}}
+
+/* 签 */
+.stick{display:inline-block;writing-mode:vertical-rl;background:linear-gradient(90deg,#e7c27a,#f6dc9c,#d9ae5c);color:#6b1a0f;border-radius:4px 4px 2px 2px;padding:14px 8px;font-weight:900;font-size:22px;letter-spacing:4px;box-shadow:0 4px 10px #0003;animation:pop .6s ease}
+@keyframes pop{from{transform:translateY(60px);opacity:0}}
+.jiao{display:flex;justify-content:center;gap:26px;margin:14px 0;min-height:70px}
+.jiao svg{width:64px;height:64px}
+.jiao .toss{animation:toss .8s ease}
+@keyframes toss{50%{transform:translateY(-60px) rotate(300deg)}100%{transform:translateY(0) rotate(720deg)}}
+
+/* 牌 */
+.deck{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0}
+.card{width:76px;height:126px;perspective:800px;border:0;background:none;padding:0;flex:none}
+.card .in{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.card.open .in{transform:rotateY(180deg)}
+.card .bk,.card .fc{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.card .bk{background:repeating-linear-gradient(45deg,#7d120d 0 6px,#a3201a 6px 12px);border:3px solid var(--gold)}
+.card .bk::after{content:"";position:absolute;inset:30% 22%;border:2px solid var(--gold);border-radius:50%}
+.card .fc{transform:rotateY(180deg);background:#fff7e6;color:#3a1a10;border:3px solid #c9932e;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 3px;font-size:12px;line-height:1.2;text-align:center}
+.card .fc svg{width:56px;height:56px}
+.card.rev .fc>*{transform:rotate(180deg)}
+.card .fc b{font-size:13px}
+.spread{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:10px;justify-items:center;margin:12px 0}
+.spread figure{margin:0;text-align:center;font-size:13px;color:var(--mute)}
+.fan .card{margin-left:-46px;transition:transform .2s}
+.fan .card:first-child{margin-left:0}
+.fan .card:hover{transform:translateY(-10px)}
+.fan{display:flex;justify-content:center;flex-wrap:nowrap;overflow-x:auto;padding:14px 0 6px 46px}
+.shuffling .card{animation:shuf .35s ease-in-out 3 alternate}
+@keyframes shuf{to{transform:translateX(calc(var(--d)*1px)) rotate(calc(var(--d)*.2deg))}}
+.stone{width:72px;height:84px;border-radius:46% 46% 42% 42%;background:radial-gradient(circle at 35% 30%,#d8cfc2,#9b9083 60%,#6b6258);box-shadow:0 4px 0 #4a443d;display:grid;place-items:center;font-family:"Noto Sans Runic",serif;font-size:40px;color:#6b1a0f;animation:pop .6s ease}
+.stone.rev{transform:rotate(180deg)}
+.slip{display:inline-block;writing-mode:vertical-rl;background:#fffdf6;color:#222;border:1px solid #ddd;padding:18px 14px;font-size:17px;line-height:1.9;text-align:start;box-shadow:0 6px 16px #0002;animation:unroll .9s ease;transform-origin:top;max-height:420px}
+.slip b{color:var(--red);font-size:34px;letter-spacing:6px}
+@keyframes unroll{from{transform:scaleY(.05)}}
+.palm{display:grid;grid-template-columns:repeat(3,72px);gap:8px;justify-content:center;margin:10px 0}
+.palm div{height:56px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-weight:600;transition:.15s}
+.palm div.on{background:var(--red);color:#fff3d6;transform:scale(1.06)}
+.stalks{display:flex;justify-content:center;gap:2px;height:80px;align-items:flex-end;margin:12px 0}
+.stalks i{display:block;width:3px;height:70px;background:linear-gradient(#c9a35b,#7a5a24);border-radius:2px;transition:transform .35s}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.q p{margin:0 0 8px}
+.likert{display:flex;justify-content:space-between;gap:4px;align-items:center;font-size:13px;color:var(--mute)}
+.likert button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--bg)}
+.likert button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.chat{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.chat div{padding:10px 14px;border-radius:14px;max-width:88%;white-space:pre-wrap;font-size:15px}
+.chat .me{align-self:flex-end;background:var(--red);color:#fff3d6}
+.chat .ai{align-self:flex-start;background:var(--paper);border:1px solid var(--line)}
+.hist{display:grid;gap:8px}
+.hist button{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.hist small{color:var(--mute);display:block}
+footer{background:#2a0f0b;color:#e9cfae;padding:24px 16px calc(28px + env(safe-area-inset-bottom));font-size:14px;line-height:1.7}
+footer .in{max-width:1100px;margin:0 auto}
+footer b{color:#ffe7a3}
+footer a{color:#ffd77c}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <button id="back" class="hidden" aria-label="返回首页">‹ 首页</button>
+  <b id="barTitle">好运来</b>
+  <button id="toHist" aria-label="我的记录">记录</button>
+  <claude-share></claude-share>
+</header>
+
+<div id="home">
+  <section class="hero">
+    <h1>好运来</h1>
+    <p>心诚则灵 · 东西方近三十种占卜一站求</p>
+    <svg class="tube" id="tube" viewBox="0 0 220 260" role="img" aria-label="签筒，点我摇签">
+      <defs>
+        <linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#6e1d10"/><stop offset=".45" stop-color="#b3452a"/><stop offset="1" stop-color="#5a150b"/></linearGradient>
+        <linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#d9ae5c"/><stop offset=".5" stop-color="#f6dc9c"/><stop offset="1" stop-color="#c79a45"/></linearGradient>
+      </defs>
+      <ellipse cx="110" cy="246" rx="74" ry="10" fill="#00000040"/>
+      <g fill="url(#st)" stroke="#9b6a14" stroke-width="1">
+        <rect x="64" y="22" width="11" height="120" rx="3" transform="rotate(-10 70 140)"/>
+        <rect x="82" y="8" width="11" height="130" rx="3" transform="rotate(-4 88 140)"/>
+        <rect x="100" y="0" width="11" height="140" rx="3"/>
+        <rect x="118" y="10" width="11" height="130" rx="3" transform="rotate(5 124 140)"/>
+        <rect x="136" y="20" width="11" height="120" rx="3" transform="rotate(11 142 140)"/>
+        <rect x="92" y="30" width="11" height="110" rx="3" transform="rotate(2 98 140)"/>
+        <rect x="126" y="34" width="11" height="108" rx="3" transform="rotate(-6 130 140)"/>
+      </g>
+      <g fill="#b4231b"><rect x="101" y="4" width="9" height="16" rx="2"/><rect x="83" y="12" width="9" height="12" rx="2" transform="rotate(-4 88 140)"/></g>
+      <path d="M48 112 Q110 96 172 112 L160 238 Q110 252 60 238 Z" fill="url(#wood)"/>
+      <ellipse cx="110" cy="112" rx="62" ry="12" fill="#3a0c06"/>
+      <path d="M52 150 Q110 136 168 150" stroke="#e7b54a" stroke-width="4" fill="none"/>
+      <path d="M58 214 Q110 228 162 214" stroke="#e7b54a" stroke-width="4" fill="none"/>
+      <circle cx="110" cy="182" r="26" fill="#e7b54a"/>
+      <circle cx="110" cy="182" r="21" fill="#8f1812"/>
+      <text x="110" y="192" text-anchor="middle" font-family="Ma Shan Zheng, serif" font-size="28" fill="#ffe7a3">签</text>
+      <path d="M62 120 Q66 180 70 236" stroke="#ffffff30" stroke-width="5" fill="none"/>
+    </svg>
+    <form class="ask" id="askForm">
+      <input id="askInput" maxlength="60" placeholder="心中默念所求之事（可不填）" aria-label="所求之事">
+      <button class="btn" type="submit">摇签</button>
+    </form>
+  </section>
+  <section class="almanac" id="almanac" aria-label="今日黄历"></section>
+  <main id="groups"></main>
+</div>
+
+<div id="views"></div>
+
+<footer>
+  <div class="in">
+    <p><b>仅供娱乐。</b>占卜结果是随机或按传统规则推演出来的，不能代替医疗、法律、投资等专业建议。重要的决定，请相信事实、相信自己。</p>
+    <p><b>为什么有时会觉得“好准”？</b>心理学里有“巴纳姆效应”（Forer, 1949）：人们容易把笼统的描述当作专门写给自己的。还有“确认偏误”：我们更容易记住应验的、忘掉不准的。带着这份清醒去玩，乐趣一点不少。</p>
+    <p>卦辞出自《周易》经文（公版古籍）；灵签签诗、塔罗与符文牌义等解读为本站原创。</p>
+  </div>
+</footer>
+
+<script src="vendor/lunar.js"></script>
+<script src="vendor/cnchar.min.js"></script>
+<script src="data-yi.js"></script>
+<script src="data-west.js"></script>
+<script src="data-cn.js"></script>
+<script src="app.js"></script>
+<script src="data-more.js"></script>
+<script src="app-more.js"></script>
+</body>
+</html>
